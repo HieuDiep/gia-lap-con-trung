@@ -6,7 +6,7 @@ Bộ sưu tập 100 game HTML5 nhỏ, chơi trên trình duyệt (ưu tiên đi�
 
 | # | Game | Thư mục | Mô tả |
 |---|------|---------|-------|
-| 01 | Bọ Rừng | [games/01-bo-rung](games/01-bo-rung/) | Giả lập bọ cánh cứng: tiến hoá (sừng, giáp, hàm kìm), nhiều loài chơi được (bọ ngựa, bọ cạp), vũ khí bắn, khiên, giáp theo cấp, mức Khó và Địa ngục, bảng chiến tích. |
+| 01 | Giả lập làm côn trùng | [games/01-gia-lap-con-trung](games/01-gia-lap-con-trung/) | Nhập vai côn trùng: tiến hoá (sừng, giáp, hàm kìm), nhiều loài chơi được (bọ ngựa, bọ cạp), vũ khí bắn, khiên, giáp theo cấp, mức Khó và Địa ngục, bảng chiến tích. |
 
 ## Chơi thử
 
