@@ -5,20 +5,20 @@ function gain(n,x,y,isKill){
   if(isKill){P.combo=P.comboT>0?Math.min(5,P.combo+1):1;P.comboT=2.5;kills++;misProg('combo',P.combo)}if(evOn('night'))n=Math.round(n*1.5);
   const pts=Math.round(n*Math.max(1,P.combo)*10);score+=pts;P.xp+=n;ftxt(x,y,'+'+pts,isKill?'#ffd23f':'#fff8ea',isKill&&n>40);
   snd(620+Math.random()*240,.06,'square',.025);starCheck();
-  while(P.xp>=need(P.lvl+1)){P.lvl++;P.hp=maxhp();const D=P.lvl+1;if(P.lvl<=9){const s=ST()[P.lvl],nt=tier(P.lvl)!==tier(P.lvl-1);toast('TIẾN HOÁ! '+s[0],(nt?'Khoác giáp '+TIERS[tier(P.lvl)].n+'! ':'')+s[1]);if(nt)P.showT=2.2}else if(D%10===0){toast('VƯỢT BẬC! '+stName(P.lvl),D===20?'To hơn, giáp lấp lánh, đẻ đàn con và mở pháo trên đầu!':'To hơn, giáp lấp lánh hơn, thêm đàn con');P.showT=2.4}else toast('Lên cấp '+D,'');burst(P.x,P.y,'#ffe9a8',30,260);shake=6;[523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,.18,'triangle',.06),i*90))}
+  while(P.xp>=need(P.lvl+1)){P.lvl++;P.hp=maxhp();const D=P.lvl+1;if(P.lvl<=9){const s=ST()[P.lvl],nt=tier(P.lvl)!==tier(P.lvl-1);toast(T('TIẾN HOÁ! ')+s[0],(nt?T('Khoác giáp ')+TIERS[tier(P.lvl)].n+'! ':'')+s[1]);if(nt)P.showT=2.2}else if(D%10===0){toast(T('VƯỢT BẬC! ')+stName(P.lvl),D===20?T('To hơn, giáp lấp lánh, đẻ đàn con và mở pháo trên đầu!'):T('To hơn, giáp lấp lánh hơn, thêm đàn con'));P.showT=2.4}else toast(T('Lên cấp ')+D,'');burst(P.x,P.y,'#ffe9a8',30,260);shake=6;[523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,.18,'triangle',.06),i*90))}
 }
-function starCheck(){return;const st=Math.max(0,Math.floor((P.xp-NEED[9])/1500));if(st>P.star){P.star=st;P.hp=maxhp();toast('★ '+st+' sao!','Thêm 6% máu và lực cắn mỗi sao');burst(P.x,P.y,'#ffd23f',30,260)}}
+function starCheck(){return;const st=Math.max(0,Math.floor((P.xp-NEED[9])/1500));if(st>P.star){P.star=st;P.hp=maxhp();toast('★ '+st+T(' sao!'),T('Thêm 6% máu và lực cắn mỗi sao'));burst(P.x,P.y,'#ffd23f',30,260)}}
 function damage(c,n,col){if(c.dead)return;if(c.tired>0)n*=1.5;n=Math.round(n);c.hp-=n;c.hurt=.12;ftxt(c.x,c.y-c.r,'-'+n,col||'#fff');
   if(c.hp<=0){c.dead=true;misProg('kill',1,c.k);burst(c.x,c.y,c.prey?'#c9e27a':'#e0442f',c.chain?20:10,c.chain?240:140);if(c.segs)for(const s of c.segs)burst(s.x,s.y,'#7a2a14',2);gain(c.xp,c.x,c.y,true);
-    if(c.boss){boss=null;bossT=150;P.hp=Math.min(maxhp(),P.hp+maxhp()*.5);toast('HẠ BOSS '+c.name+'!','Hồi máu, rơi 3 vật phẩm');shake=16;const ks=Object.keys(ITEMS);for(let i=0;i<3;i++)items.push({x:c.x+R(-70,70),y:c.y+R(-70,70),k:ks[Math.floor(Math.random()*ks.length)],bob:R(0,6)});[392,523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,.2,'triangle',.07),i*110))}
-    else if(c.k==='snake'||c.k==='cent'){toast('Hạ gục '+NAMES[c.k]+'!','+'+c.xp+' tiến hoá');shake=10}}}
+    if(c.boss){boss=null;bossT=150;P.hp=Math.min(maxhp(),P.hp+maxhp()*.5);toast(T('HẠ BOSS ')+c.name+'!',T('Hồi máu, rơi 3 vật phẩm'));shake=16;const ks=Object.keys(ITEMS);for(let i=0;i<3;i++)items.push({x:c.x+R(-70,70),y:c.y+R(-70,70),k:ks[Math.floor(Math.random()*ks.length)],bob:R(0,6)});[392,523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,.2,'triangle',.07),i*110))}
+    else if(c.k==='snake'||c.k==='cent'){toast(T('Hạ gục ')+NAMES[c.k]+'!','+'+c.xp+T(' tiến hoá'));shake=10}}}
 function hurt(n,from,psn){if(P.inv>0||!running)return;
-  if(P.fx.shield>0){ftxt(P.x,P.y-pr(),'CHẶN!','#8fb4ff');P.inv=.4;snd(900,.08,'triangle');return}
+  if(P.fx.shield>0){ftxt(P.x,P.y-pr(),T('CHẶN!'),'#8fb4ff');P.inv=.4;snd(900,.08,'triangle');return}
   let d=n*DIFF[diff].dmg*(1-armor());if(P.roll>0)d*=.3;if(P.guard>0)d*=.5;if(P.fx.thorn>0){d*=.5;if(from&&from.max)damage(from,n*1.5,'#ff8a3a')}if(psn)P.psn=Math.max(P.psn,psn);P.hp-=d;if(MIS&&MIS.k==='safe')MIS.p=0;P.inv=.7;shake=Math.min(14,5+d/3);snd(140,.3,'sawtooth',.08);ftxt(P.x,P.y-pr(),'-'+Math.round(d),'#ff6b55',true);
   if(from&&!(P.roll>0)){const a=A(from,P);P.vx+=Math.cos(a)*380;P.vy+=Math.sin(a)*380}
   P.combo=0;P.comboT=0;burst(P.x,P.y,'#e0442f',10);if(P.hp<=0)over()}
 function over(){running=false;const b=getBest();addLocal();pushGlobal();if(score>b){try{localStorage.setItem('borung_best_'+diff+SUF(),score)}catch(e){}}
-  setTimeout(()=>{$('mt').textContent='Bị hạ rồi!';$('mp').textContent=score.toLocaleString('vi-VN')+' điểm · hạ '+kills+' con · đạt "'+stName(P.lvl)+'"'+(score>b?' · KỶ LỤC MỚI!':'');$('rules').hidden=true;$('go').textContent='Chơi lại';menuDiff();$('menu').hidden=false},800)}
+  setTimeout(()=>{$('mt').textContent=T('Bị hạ rồi!');$('mp').textContent=score.toLocaleString(LOC)+T(' điểm · hạ ')+kills+T(' con · đạt "')+stName(P.lvl)+'"'+(score>b?T(' · KỶ LỤC MỚI!'):'');$('rules').hidden=true;$('go').textContent=T('Chơi lại');menuDiff();$('menu').hidden=false},800)}
 const hiddenAt=(x,y,r)=>leaves.some(l=>Math.hypot(l.x-x,l.y-y)<l.r-r*.4);
 function bite(){if(!running||paused||P.bcd>0)return;P.bcd=.45;P.biteT=.22;P.vx+=Math.cos(P.ang)*SP().lunge;P.vy+=Math.sin(P.ang)*SP().lunge;snd(240,.1,'square',.06);
   const r=pr(),reach=r*SP().reach+14,arc=SP().arc;let hit=0;
@@ -27,8 +27,8 @@ function bite(){if(!running||paused||P.bcd>0)return;P.bcd=.45;P.biteT=.22;P.vx+=
 const petCount=()=>P&&P.lvl>=19?Math.min(6,2+Math.floor((P.lvl-19)/10)):0;
 const HCOL=()=>species==='mantis'?'#b8ff8a':species==='scorp'?'#6affb0':'#ffe680';
 const bcol=b=>b.k==='head'?HCOL():ITEMS[b.k].c;
-function guard(){if(!running||paused||P.gcd>0||!pets.some(q=>!(q.ko>0)))return;P.guard=5;P.gcd=15;toast('ĐÀN CON HỘ VỆ!','Đàn con vây quanh chặn đạn, chủ nhận nửa sát thương');snd(660,.2,'triangle',.06);snd(990,.25,'triangle',.05)}
-function petsStep(dt){const r=pr(),pr2=r*.42,n=petCount();while(pets.length<n){pets.push({x:P.x+R(-30,30),y:P.y+R(-30,30),a:0,hp:1,ko:0,cd:0,bt:0,walk:0,i:pets.length});if(pets.length===1)toast('Đẻ đàn con!','Đàn con chạy theo và đánh giúp')}
+function guard(){if(!running||paused||P.gcd>0||!pets.some(q=>!(q.ko>0)))return;P.guard=5;P.gcd=15;toast(T('ĐÀN CON HỘ VỆ!'),T('Đàn con vây quanh chặn đạn, chủ nhận nửa sát thương'));snd(660,.2,'triangle',.06);snd(990,.25,'triangle',.05)}
+function petsStep(dt){const r=pr(),pr2=r*.42,n=petCount();while(pets.length<n){pets.push({x:P.x+R(-30,30),y:P.y+R(-30,30),a:0,hp:1,ko:0,cd:0,bt:0,walk:0,i:pets.length});if(pets.length===1)toast(T('Đẻ đàn con!'),T('Đàn con chạy theo và đánh giúp'))}
   if(P.guard<=0&&P.gcd<=0&&P.hp<maxhp()*.3&&pets.some(q=>!(q.ko>0)))guard();
   for(const p of pets){if(p.ko>0){p.ko-=dt;if(p.ko<=0){p.hp=1;p.x=P.x;p.y=P.y}continue}
     p.cd-=dt;if(p.bt>0)p.bt-=dt;let tx,ty;

@@ -13,5 +13,5 @@ $('dash').addEventListener('pointerdown',e=>{e.preventDefault();doDash()});
 $('autob').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();toggleAuto()});$('zin').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();setZoom(-1)});$('zout').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();setZoom(1)});addEventListener('wheel',e=>{if(running)setZoom(e.deltaY>0?1:-1)},{passive:true});
 function togglePause(){if(!running)return;paused=!paused;$('pz').textContent=paused?'▶':'II';if(!paused)last=performance.now()}
 $('pz').addEventListener('click',togglePause);
-$('go').addEventListener('click',()=>{saveNick();try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}musStart();reset();$('menu').hidden=true;running=true;paused=false;last=performance.now();toast('Ăn để tiến hoá!',SP().hint)});
+$('go').addEventListener('click',()=>{saveNick();try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}musStart();reset();$('menu').hidden=true;running=true;paused=false;last=performance.now();toast(T('Ăn để tiến hoá!'),SP().hint)});
 

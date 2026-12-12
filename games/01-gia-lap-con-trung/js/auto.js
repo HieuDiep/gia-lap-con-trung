@@ -1,6 +1,6 @@
 // Tự động (từ cấp 20): tự đánh, tự kỹ năng, hộ vệ, tự chạy né
 let AUTO=true;try{AUTO=localStorage.getItem('borung_auto')!=='0'}catch(e){}
-function toggleAuto(){if(!P||P.lvl<19)return;AUTO=!AUTO;try{localStorage.setItem('borung_auto',AUTO?'1':'0')}catch(e){}toast(AUTO?'Tự động: BẬT':'Tự động: TẮT',AUTO?'Tự đánh, tự dùng kỹ năng và hộ vệ':'Tự điều khiển đòn đánh');ui()}
+function toggleAuto(){if(!P||P.lvl<19)return;AUTO=!AUTO;try{localStorage.setItem('borung_auto',AUTO?'1':'0')}catch(e){}toast(AUTO?T('Tự động: BẬT'):T('Tự động: TẮT'),AUTO?T('Tự đánh, tự dùng kỹ năng và hộ vệ'):T('Tự điều khiển đòn đánh'));ui()}
 function autoStep(r){if(!AUTO||P.lvl<19||P.roll>0)return;const reach=r*SP().reach+14;let tg=null,bd=1e9,nn=0,bossNear=false;
   for(const c of cr){if(c.dead)continue;const dd=D(c,P)-c.r;if(!c.prey&&dd<reach*2.2+60){nn++;if(c.boss)bossNear=true}const w=dd*(c.prey?1.8:1);if(dd<reach*1.15&&w<bd){bd=w;tg=c}}
   if(tg&&P.bcd<=0&&P.biteT<=0){P.ang=A(P,tg);bite()}

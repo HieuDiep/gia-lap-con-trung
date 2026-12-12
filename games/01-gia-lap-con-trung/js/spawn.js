@@ -22,8 +22,8 @@ function addItem(){if(!P)return;const ks=Object.keys(ITEMS),p=away(250);items.pu
 function target(k){const L=Math.min(P.lvl,14),d=DIFF[diff],v={ant:14,aphid:20,fly:7,worm:6,cater:L>=1?6:2,spider:5+(L>>1)+d.more*2,mantis:2+Math.floor(L/3)+d.more,scorp:L>=d.scor?2+Math.floor(L/3)+d.more:0,cent:L>=d.cent?1+Math.floor((L-d.cent)/3)+d.more:0,snake:L>=d.snake?1+Math.floor((L-d.snake)/3)+(d.more>=2?1:0):0}[k];return Math.round(v*(['ant','aphid','fly','worm','cater'].includes(k)?3:1.3))}
 function ring(m,M){const a=R(0,6.28),d=R(m,M);return{x:Math.max(60,Math.min(W-60,P.x+Math.cos(a)*d)),y:Math.max(60,Math.min(H-60,P.y+Math.sin(a)*d))}}
 function populate(all){for(const k of Object.keys(NAMES)){let n=cr.filter(c=>c.k===k).length;const tg=target(k);while(n<tg){cr.push(mk(k));n++;
-  const WARN={cent:'Rết đuổi dai, trốn dưới lá giúp mất dấu',snake:'Khi rắn nháy đỏ là sắp lao thẳng: né sang ngang, rồi cắn lúc nó mệt',mantis:'Bọ ngựa nấp im rồi vung càng lao tới',scorp:'Bọ cạp chích độc bằng đuôi, tránh xa khi đuôi đỏ'};
-  if(WARN[k]&&!seen[k]){seen[k]=1;if(running){const nm=NAMES[k];toast('⚠ '+nm[0].toUpperCase()+nm.slice(1)+' xuất hiện!',WARN[k]);snd(220,.5,'sawtooth',.05)}}
+  const WARN={cent:T('Rết đuổi dai, trốn dưới lá giúp mất dấu'),snake:T('Khi rắn nháy đỏ là sắp lao thẳng: né sang ngang, rồi cắn lúc nó mệt'),mantis:T('Bọ ngựa nấp im rồi vung càng lao tới'),scorp:T('Bọ cạp chích độc bằng đuôi, tránh xa khi đuôi đỏ')};
+  if(WARN[k]&&!seen[k]){seen[k]=1;if(running){const nm=NAMES[k];toast('⚠ '+nm[0].toUpperCase()+nm.slice(1)+T(' xuất hiện!'),WARN[k]);snd(220,.5,'sawtooth',.05)}}
   if(!all)break}}}
 function mk(k,o){o=o||{};const pd=['ant','aphid','fly','worm','cater'].includes(k),p=pd||!P?away(430):ring(k==='snake'||k==='cent'?800:480,1900),L=P.lvl,R0=pr(),sp=DIFF[diff].spd;
   const c={k,x:p.x,y:p.y,a:R(0,6.28),tm:0,walk:0,cool:0,slow:0,hurt:0,v:Math.floor(Math.random()*12)};

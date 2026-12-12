@@ -61,7 +61,7 @@ function draw(){
       const a=Math.atan2(sy-vh/2,sx-vw/2),m=26,ex=Math.max(m,Math.min(vw-m,vw/2+Math.cos(a)*vw)),ey=Math.max(m+90,Math.min(vh-m-120,vh/2+Math.sin(a)*vh));
       cx.save();cx.translate(ex,ey);cx.rotate(a);cx.fillStyle=c.boss?'rgba(255,20,20,1)':c.k==='snake'?'rgba(255,60,40,.9)':'rgba(255,150,40,.9)';if(c.boss)cx.scale(1.6,1.6);cx.beginPath();cx.moveTo(14,0);cx.lineTo(-8,-10);cx.lineTo(-8,10);cx.fill();cx.restore()}}
   if(running&&P.showT>0){const al=Math.max(0,Math.min(1,P.showT*1.5,(2.2-P.showT)*4));cx.save();cx.globalAlpha=al*.55;cx.fillStyle='#000';cx.fillRect(0,0,vw,vh);cx.restore();const R5=Math.min(vw,vh)*.15;({beetle,mantis:mantisP,scorp:scorpP})[species](vw/2,vh*.46,-Math.PI/2,R5,t*3,al,VL(P.lvl),false,0);glam(vw/2,vh*.46,R5,P.lvl);cx.globalAlpha=1}
-  if(P.hid&&running){cx.fillStyle='rgba(155,211,90,.95)';cx.font='700 16px "Baloo 2",sans-serif';cx.textAlign='center';cx.fillText('Đang trốn dưới lá',vw/2,vh-140)}
+  if(P.hid&&running){cx.fillStyle='rgba(155,211,90,.95)';cx.font='700 16px "Baloo 2",sans-serif';cx.textAlign='center';cx.fillText(T('Đang trốn dưới lá'),vw/2,vh-140)}
   if(joy.on&&running){cx.strokeStyle='rgba(255,248,234,.35)';cx.lineWidth=3;cx.beginPath();cx.arc(joy.ox,joy.oy,60,0,7);cx.stroke();
     const dx=joy.x-joy.ox,dy=joy.y-joy.oy,m=Math.min(60,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);cx.fillStyle='rgba(255,248,234,.45)';cx.beginPath();cx.arc(joy.ox+Math.cos(a)*m,joy.oy+Math.sin(a)*m,24,0,7);cx.fill()}
 }
