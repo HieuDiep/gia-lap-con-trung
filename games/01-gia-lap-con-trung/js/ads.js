@@ -6,8 +6,8 @@ const Ads=(()=>{let ok=false,busy=false,plays=0,last=0,gdEnd=null,y8=null;
   function init(){try{
     if(PORTAL==='crazy'&&window.CrazyGames)CrazyGames.SDK.init().then(()=>{ok=true;try{CrazyGames.SDK.game.loadingStop()}catch(e){}}).catch(()=>{});
     if(PORTAL==='gd')ok=true;
-    if(PORTAL==='y8'){const go=()=>{try{if(y8)return;y8=window.y8.sdk();const c=window.Y8_CFG||{};y8.init({appId:c.appId,autoLogin:false},{gameId:c.gameId,preloadAdBreaks:true,sound:'on',onReady(){ok=true}})}catch(e){}};
-      addEventListener('y8sdk.ready',go);if(window.y8&&window.y8.sdk)go()}
+    if(PORTAL==='y8'){const go=()=>{try{if(y8)return;y8=window.y8.sdk();const c=window.Y8_CFG||{};y8.init({appId:c.appId,autoLogin:false},{gameId:c.gameId,preloadAdBreaks:'on',sound:'on',onReady(){ok=true}})}catch(e){}};
+      addEventListener('y8sdk.ready',go,{once:true});if(window.y8&&window.y8.emitReadyEvent)window.y8.emitReadyEvent();else if(window.y8&&window.y8.sdk)go()}
   }catch(e){}}
   const play=()=>{try{if(PORTAL==='crazy'&&ok)CrazyGames.SDK.game.gameplayStart()}catch(e){}};
   const stop=()=>{try{if(PORTAL==='crazy'&&ok)CrazyGames.SDK.game.gameplayStop()}catch(e){}};
