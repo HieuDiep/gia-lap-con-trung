@@ -17,7 +17,7 @@ function hurt(n,from,psn){if(P.inv>0||!running)return;
   let d=n*DIFF[diff].dmg*(1-armor());if(P.roll>0)d*=.3;if(P.guard>0)d*=.5;if(P.fx.thorn>0){d*=.5;if(from&&from.max)damage(from,n*1.5,'#ff8a3a')}if(psn)P.psn=Math.max(P.psn,psn);P.hp-=d;if(MIS&&MIS.k==='safe')MIS.p=0;P.inv=.7;shake=Math.min(14,5+d/3);snd(140,.3,'sawtooth',.08);ftxt(P.x,P.y-pr(),'-'+Math.round(d),'#ff6b55',true);
   if(from&&!(P.roll>0)){const a=A(from,P);P.vx+=Math.cos(a)*380;P.vy+=Math.sin(a)*380}
   P.combo=0;P.comboT=0;burst(P.x,P.y,'#e0442f',10);if(P.hp<=0)over()}
-function over(){running=false;const b=getBest();addLocal();pushGlobal();if(score>b){try{localStorage.setItem('borung_best_'+diff+SUF(),score)}catch(e){}}
+function over(){running=false;Ads.stop();const b=getBest();addLocal();pushGlobal();if(score>b){try{localStorage.setItem('borung_best_'+diff+SUF(),score)}catch(e){}}
   setTimeout(()=>{$('mt').textContent=T('Bị hạ rồi!');$('mp').textContent=score.toLocaleString(LOC)+T(' điểm · hạ ')+kills+T(' con · đạt "')+stName(P.lvl)+'"'+(score>b?T(' · KỶ LỤC MỚI!'):'');$('rules').hidden=true;$('go').textContent=T('Chơi lại');menuDiff();$('menu').hidden=false},800)}
 const hiddenAt=(x,y,r)=>leaves.some(l=>Math.hypot(l.x-x,l.y-y)<l.r-r*.4);
 function bite(){if(!running||paused||P.bcd>0)return;P.bcd=.45;P.biteT=.22;P.vx+=Math.cos(P.ang)*SP().lunge;P.vy+=Math.sin(P.ang)*SP().lunge;snd(240,.1,'square',.06);
