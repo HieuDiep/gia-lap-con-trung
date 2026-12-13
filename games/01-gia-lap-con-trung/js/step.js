@@ -10,9 +10,9 @@ function step(dt){
   if(P.roll>0){let ra=P.ang;if(im>.2)ra=P.ang+Math.max(-4*dt,Math.min(4*dt,angDiff(P.ang,Math.atan2(iy,ix))));P.ang=ra;P.vx=Math.cos(ra)*440;P.vy=Math.sin(ra)*440;if(Math.random()<.7)parts.push({x:P.x-Math.cos(ra)*r,y:P.y-Math.sin(ra)*r,vx:R(-30,30),vy:R(-30,30),l:.4,c:'rgba(180,140,90,.7)'})}
   P.x=Math.max(r,Math.min(W-r,P.x+P.vx*dt));P.y=Math.max(r,Math.min(H-r,P.y+P.vy*dt));
   const v=Math.hypot(P.vx,P.vy);if(v>12&&P.biteT<=0){P.ang=Math.atan2(P.vy,P.vx);P.walk+=v*dt*.12}
-  P.gt+=dt;evStep(dt,r);nestStep(dt,r);if(P.lvl>=19&&!P.autoU){P.autoU=1;toast('MỞ KHOÁ TỰ ĐỘNG!','Từ cấp 20 tự đánh, tự dùng kỹ năng và hộ vệ. Bấm nút TỰ ĐỘNG để bật tắt')}autoStep(r);
+  P.gt+=dt;evStep(dt,r);nestStep(dt,r);if(P.lvl>=19&&!P.autoU){P.autoU=1;toast(T('MỞ KHOÁ TỰ ĐỘNG!'),T('Từ cấp 20 tự đánh, tự dùng kỹ năng và hộ vệ. Bấm nút TỰ ĐỘNG để bật tắt'))}autoStep(r);
   if(!boss){wave.tm-=dt;if(wave.tm<=0){if(cr.filter(c=>c.hunt&&!c.dead&&!c.boss).length>5){wave.tm=8}else{wave.n++;wave.tm=50;spawnWave()}}}
-  if(wave.live){const lv=cr.filter(c=>c.wv===wave.n&&!c.dead).length;if(!lv){wave.live=0;const b=60+P.lvl*20;gain(b,P.x,P.y);score+=200*wave.n;toast('Dẹp xong đợt săn '+wave.n+'!','Thưởng tiến hoá, đợt sau sẽ mạnh hơn');wave.tm=Math.min(wave.tm,20)}}
+  if(wave.live){const lv=cr.filter(c=>c.wv===wave.n&&!c.dead).length;if(!lv){wave.live=0;const b=60+P.lvl*20;gain(b,P.x,P.y);score+=200*wave.n;toast(T('Dẹp xong đợt săn ')+wave.n+'!',T('Thưởng tiến hoá, đợt sau sẽ mạnh hơn'));wave.tm=Math.min(wave.tm,20)}}
   for(const lv of [3,6,9])if(P.lvl>=lv&&!bossLv[lv]&&!boss){bossLv[lv]=1;spawnBoss()}
   if(P.lvl>=9&&!boss&&bossLv[9]){bossT-=dt;if(bossT<=0){bossT=150;spawnBoss()}}
   for(const k of ['dash','dcd','bcd','biteT','inv','auto','spit','comboT','slowT','showT','roll','spin','scd','guard','gcd','hcd'])P[k]=Math.max(0,P[k]-dt);
@@ -24,8 +24,8 @@ function step(dt){
   if(P.dash>0&&Math.random()<.6)parts.push({x:P.x,y:P.y,vx:R(-20,20),vy:R(-20,20),l:.35,c:'rgba(255,240,200,.6)'});
   for(let i=food.length-1;i>=0;i--){const f=food[i];if(D(f,P)<r+f.r){gain(f.xp,f.x,f.y);burst(f.x,f.y,f.k==='berry'?'#d6336c':f.k==='honey'?'#ffc83a':'#9bd35a',5);food.splice(i,1);if(f.k!=='honey')addFood();misProg('eat',1)}}
   for(let i=items.length-1;i>=0;i--){const it=items[i];if(D(it,P)<r+16*IK()){const d=ITEMS[it.k];
-    if(it.k==='nectar'){P.psn=0;const h=Math.round(maxhp()*.45);P.hp=Math.min(maxhp(),P.hp+h);ftxt(P.x,P.y-r,'+'+h+' máu','#9bd35a',true)}else P.fx[it.k]=d.t;
-    P.spdB=Math.min(.45,(P.spdB||0)+.03);toast(d.n+'!',d.d+' · tốc độ +'+Math.round(P.spdB*100)+'%');misProg('item',1);
+    if(it.k==='nectar'){P.psn=0;const h=Math.round(maxhp()*.45);P.hp=Math.min(maxhp(),P.hp+h);ftxt(P.x,P.y-r,'+'+h+T(' máu'),'#9bd35a',true)}else P.fx[it.k]=d.t;
+    P.spdB=Math.min(.45,(P.spdB||0)+.03);toast(d.n+'!',d.d+T(' · tốc độ +')+Math.round(P.spdB*100)+'%');misProg('item',1);
     burst(it.x,it.y,d.c,16,220);snd(880,.1,'triangle');snd(1320,.15,'triangle',.05);items.splice(i,1);setTimeout(addItem,3000)}}
   const near=(rng,o=P)=>{let b=null,bd=1e9;for(const c of cr){if(c.dead)continue;const d=D(c,o)*(c.prey?1.6:1);if(d<rng&&d<bd){bd=d;b=c}}return b};
   const L=P.lvl,wc=P.wcd;let crowd=0;for(const c of cr)if(!c.prey&&!c.dead&&D(c,P)<600)crowd++;P.crowd=crowd;const cm=1+Math.min(crowd,12)*.12;for(const k in wc)wc[k]-=dt*cm;
@@ -62,7 +62,7 @@ function step(dt){
   cr=cr.filter(c=>!c.dead);
   popT-=dt;if(popT<=0){popT=1;populate(false);for(const c of cr){if(c.prey||c.boss||c.dead||D(c,P)<2600)continue;const q=ring(900,1900);c.x=q.x;c.y=q.y;c.hunt=0;c.wv=0;if(c.segs)for(const sg of c.segs){sg.x=q.x;sg.y=q.y}}}
   bird.tm-=dt;
-  if(bird.st==='idle'&&bird.tm<=0){bird.st='shadow';bird.tm=3;bird.x=P.x+R(-200,200);bird.y=P.y+R(-200,200);toast('⚠ Chim!','Chui xuống lá to để trốn');snd(300,.4,'triangle',.06)}
+  if(bird.st==='idle'&&bird.tm<=0){bird.st='shadow';bird.tm=3;bird.x=P.x+R(-200,200);bird.y=P.y+R(-200,200);toast(T('⚠ Chim!'),T('Chui xuống lá to để trốn'));snd(300,.4,'triangle',.06)}
   if(bird.st==='shadow'){bird.x+=(P.x-bird.x)*dt*1.6;bird.y+=(P.y-bird.y)*dt*1.6;
     if(bird.tm<=0){bird.st='strike';bird.tm=.35;shake=8;snd(90,.35,'sawtooth',.07);if(Math.hypot(P.x-bird.x,P.y-bird.y)<70+r&&!P.hid)hurt(22+P.lvl*4,bird)}}
   else if(bird.st==='strike'&&bird.tm<=0){bird.st='idle';bird.tm=R(Math.max(7,16-P.lvl),Math.max(11,22-P.lvl))*DIFF[diff].bird}
@@ -71,12 +71,12 @@ function step(dt){
   shake=Math.max(0,shake-dt*40);
   uiT-=dt;if(uiT<=0){uiT=.1;ui()}
 }
-const BOSS=[{k:'spider',n:'Nhện Chúa'},{k:'cent',n:'Rết Chúa'},{k:'snake',n:'Rắn Hổ Chúa'}];
+const BOSS=[{k:'spider',n:T('Nhện Chúa')},{k:'cent',n:T('Rết Chúa')},{k:'snake',n:T('Rắn Hổ Chúa')}];
 function spawnWave(){const L=P.lvl,n=Math.min(3+Math.floor(wave.n/2),8)+DIFF[diff].more,wm=1+wave.n*.08,pool=['spider','spider','mantis','scorp'];if(L>=2)pool.push('cent');if(L>=4)pool.push('snake');
   for(let i=0;i<n;i++){const k=pool[Math.floor(Math.random()*pool.length)],c=mk(k,{big:1}),a=i/n*6.283+R(-.2,.2),dd=R(440,540);c.x=Math.max(40,Math.min(W-40,P.x+Math.cos(a)*dd));c.y=Math.max(40,Math.min(H-40,P.y+Math.sin(a)*dd));c.a=a+Math.PI;c.hunt=1;c.wv=wave.n;c.hp=c.max=Math.round(c.hp*wm);c.dmg*=Math.sqrt(wm);if(c.segs)for(const sg of c.segs){sg.x=c.x;sg.y=c.y}cr.push(c)}wave.live=1;{const ks=['gun','gun','spike','poison','acid','zap','homing','fire'];for(let j=0;j<(n>=6?2:1);j++){const q=ring(140,320);items.push({x:q.x,y:q.y,k:ks[Math.floor(Math.random()*ks.length)],bob:R(0,6)})}}
-  toast('Đợt săn '+wave.n+'!',n+' kẻ săn mồi đang bao vây, dẹp hết để nhận thưởng');snd(200,.6,'sawtooth',.06)}
+  toast(T('Đợt săn ')+wave.n+'!',n+T(' kẻ săn mồi đang bao vây, dẹp hết để nhận thưởng'));snd(200,.6,'sawtooth',.06)}
 function spawnBoss(){const b=BOSS[bossN%3];bossN++;const c=mk(b.k,{big:1}),a=R(0,6.28),L=P.lvl,th=thr()*DIFF[diff].hpm;
   c.x=Math.max(80,Math.min(W-80,P.x+Math.cos(a)*620));c.y=Math.max(80,Math.min(H-80,P.y+Math.sin(a)*620));c.boss=1;c.hunt=1;c.name=b.n;c.r=pr()*(b.k==='spider'?2.1:1.5);
   c.hp=c.max=Math.round((500+L*220)*th*(1+(bossN-1)*.25));c.dmg=(22+L*4)*Math.pow(thr(),.8);c.xp=300+L*90;c.sense=3000;c.sk=3;c.cool=1;c.spd=(b.k==='spider'?125:b.k==='cent'?150:128)*DIFF[diff].spd*Math.min(1.45,1+(thr()-1)*.25);
   if(c.segs){c.chain=b.k==='cent'?22:26;c.gap=c.r*(b.k==='cent'?.9:.7);c.segs=[];for(let i=1;i<=c.chain;i++)c.segs.push({x:c.x,y:c.y})}
-  cr.push(c);boss=c;toast('⚠ BOSS: '+b.n+'!',b.k==='spider'?'Phun tơ và gọi nhện con':b.k==='cent'?'Thỉnh thoảng lao cực nhanh':'Phun nọc hình quạt');shake=10;snd(70,.9,'sawtooth',.08);setTimeout(()=>snd(55,.9,'sawtooth',.08),300)}
+  cr.push(c);boss=c;toast('⚠ BOSS: '+b.n+'!',b.k==='spider'?T('Phun tơ và gọi nhện con'):b.k==='cent'?T('Thỉnh thoảng lao cực nhanh'):T('Phun nọc hình quạt'));shake=10;snd(70,.9,'sawtooth',.08);setTimeout(()=>snd(55,.9,'sawtooth',.08),300)}

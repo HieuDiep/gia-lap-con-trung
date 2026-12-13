@@ -13,14 +13,14 @@ function drawMM(){const m=$('mm'),g=m.getContext('2d'),S=100/1800,X=x=>100+(x-P.
 function ui(){
   drawMM();
   const mh=maxhp();$('hp').style.width=Math.max(0,P.hp/mh*100)+'%';$('hpt').textContent=Math.max(0,Math.ceil(P.hp))+' / '+mh;
-  $('stage').textContent='Cấp '+(P.lvl+1)+(P.star?' ★'+P.star:'')+' · '+stName(P.lvl)+(tier(P.lvl)?' · giáp '+TIERS[tier(P.lvl)].n:'');
-  $('wv').textContent=(boss?'Đang đánh Boss':'Đợt săn sau '+Math.ceil(wave.tm)+'s')+' · nguy hiểm x'+thr().toFixed(1);
+  $('stage').textContent=T('Cấp ')+(P.lvl+1)+(P.star?' ★'+P.star:'')+' · '+stName(P.lvl)+(tier(P.lvl)?T(' · giáp ')+TIERS[tier(P.lvl)].n:'');
+  $('wv').textContent=(boss?T('Đang đánh Boss'):T('Đợt săn sau ')+Math.ceil(wave.tm)+'s')+T(' · nguy hiểm x')+thr().toFixed(1);
   $('boss').hidden=!boss;$('autob').hidden=P.lvl<19;$('autob').classList.toggle('on',AUTO);$('quest').classList.toggle('lo',!!boss);if(boss){$('bn').textContent=boss.name;$('bh').style.width=Math.max(0,boss.hp/boss.max*100)+'%'}
   const a=need(P.lvl),b=need(P.lvl+1);$('xp').style.width=Math.min(100,(P.xp-a)/(b-a)*100)+'%';
-  $('sc').firstChild.textContent=score.toLocaleString('vi-VN');
+  $('sc').firstChild.textContent=score.toLocaleString(LOC);
   $('mis').innerHTML=MIS?'🎯 '+MIS.t+' · '+(MIS.k==='safe'?Math.floor(MIS.p)+'s':MIS.p)+'/'+MIS.n+'<i><b style="width:'+Math.min(100,MIS.p/MIS.n*100)+'%"></b></i>':'';
   $('ev').textContent=EV&&!EV.done?'✦ '+EVD[EV.k].n+' '+Math.ceil(EV.l)+'s':'';$('ev').style.color=EV&&!EV.done?EVD[EV.k].c:'';
   $('cb').textContent=P.combo>1?'COMBO x'+P.combo:'';
-  $('fx').innerHTML=Object.keys(P.fx).filter(k=>P.fx[k]>0).map(k=>`<b style="background:${ITEMS[k].c}">${ITEMS[k].n} ${Math.ceil(P.fx[k])}s</b>`).join('')+(P.psn>0?'<b style="background:#7be05a">Trúng độc</b>':'')+(P.slowT>0?'<b style="background:#ddd">Dính tơ</b>':'')+(P.carry?'<b style="background:#e8c890">Mang '+P.carry+'/'+nestCap()+' '+ND().m+'</b>':'')+(P.spdB?'<b style="background:#9fe8ff">Tốc độ +'+Math.round(P.spdB*100)+'%</b>':'');
-  $('dcd').textContent=P.dcd>0?P.dcd.toFixed(1)+'s':'';$('scd').textContent=P.scd>0?Math.ceil(P.scd)+'s':(species==='scorp'?'mưa nọc':species==='mantis'?'chém xoáy':'lăn càn');$('skill').classList.toggle('cd',P.scd>0);$('guard').hidden=!petCount();$('gcd').textContent=P.guard>0?'đang vây':P.gcd>0?Math.ceil(P.gcd)+'s':'đàn con';$('guard').classList.toggle('cd',P.gcd>0);$('dash').classList.toggle('cd',P.dcd>0);$('bite').classList.toggle('cd',P.bcd>0);
+  $('fx').innerHTML=Object.keys(P.fx).filter(k=>P.fx[k]>0).map(k=>`<b style="background:${ITEMS[k].c}">${ITEMS[k].n} ${Math.ceil(P.fx[k])}s</b>`).join('')+(P.psn>0?T('<b style="background:#7be05a">Trúng độc</b>'):'')+(P.slowT>0?T('<b style="background:#ddd">Dính tơ</b>'):'')+(P.carry?T('<b style="background:#e8c890">Mang ')+P.carry+'/'+nestCap()+' '+ND().m+'</b>':'')+(P.spdB?T('<b style="background:#9fe8ff">Tốc độ +')+Math.round(P.spdB*100)+'%</b>':'');
+  $('dcd').textContent=P.dcd>0?P.dcd.toFixed(1)+'s':'';$('scd').textContent=P.scd>0?Math.ceil(P.scd)+'s':(species==='scorp'?T('mưa nọc'):species==='mantis'?T('chém xoáy'):T('lăn càn'));$('skill').classList.toggle('cd',P.scd>0);$('guard').hidden=!petCount();$('gcd').textContent=P.guard>0?T('đang vây'):P.gcd>0?Math.ceil(P.gcd)+'s':T('đàn con');$('guard').classList.toggle('cd',P.gcd>0);$('dash').classList.toggle('cd',P.dcd>0);$('bite').classList.toggle('cd',P.bcd>0);
 }

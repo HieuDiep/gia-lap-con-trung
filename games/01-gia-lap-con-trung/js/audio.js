@@ -23,7 +23,7 @@ function musStart(){if(!ac||musT)return;try{musG=ac.createGain();musG.gain.value
       if(loop>0){const M=loop%2?MELA:MELB;for(const [s0,m,l] of M)if(s0===i){tone(mf(m),SP16*l*1.1,'triangle',.3);tone(mf(m+12),SP16*l*.8,'sine',.06)}}
       musNext+=SP16}},120)}
 function musSync(){if(musG)musG.gain.value=MUS&&running&&!paused?.06:0}
-function setUI(){$('tmus').textContent='Nhạc nền: '+(MUS?'BẬT':'TẮT');$('tmus').setAttribute('aria-pressed',MUS);$('tsfx').textContent='Hiệu ứng âm thanh: '+(SFX?'BẬT':'TẮT');$('tsfx').setAttribute('aria-pressed',SFX)}
+function setUI(){$('tmus').textContent=T('Nhạc nền: ')+(MUS?T('BẬT'):T('TẮT'));$('tmus').setAttribute('aria-pressed',MUS);$('tsfx').textContent=T('Hiệu ứng âm thanh: ')+(SFX?T('BẬT'):T('TẮT'));$('tsfx').setAttribute('aria-pressed',SFX)}
 let setWasPaused=false;
 function openSet(){setWasPaused=paused;if(running&&!paused)togglePause();setUI();$('set').hidden=false}
 $('setb').addEventListener('click',openSet);$('msetb').addEventListener('click',openSet);

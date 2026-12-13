@@ -136,14 +136,10 @@ button:focus-visible{outline:3px solid #ffe9a8;outline-offset:3px}
     <h1 id="mt">Giả lập làm côn trùng</h1>
     <p id="mp">Chọn loài, ăn, đánh nhau và tiến hoá thành vua khu rừng.</p>
     <ul id="rules">
-      <li>Kéo ở bất kỳ đâu để bò. Nút đỏ là đòn đánh riêng: bọ cánh cứng <b>HÚC</b>, bọ ngựa <b>CHÉM</b>, bọ cạp <b>CHÍCH</b>. Nút xanh là kỹ năng đặc biệt: <b>LĂN</b> càn, <b>XOÁY</b> chém vòng tròn, <b>MƯA NỌC</b>. <b>LƯỚT</b> để chạy nhanh.</li>
-      <li>Ăn rệp, kiến, ruồi, giun, sâu. Đánh thắng nhện, bọ ngựa, bọ cạp, rết, rắn để lớn nhanh. Càng tiến hoá càng chạy nhanh.</li>
-      <li>Mỗi cấp tiến hoá và khoác giáp mới: <b style="color:#cfd8e2">nhôm</b>, <b style="color:#9aa0a6">sắt</b>, <b style="color:#fff">bạc</b>, <b>vàng</b>, <b style="color:#b0a8ff">titan</b>, <b style="color:#a8f4ff">kim cương</b>.</li>
-      <li>Vũ khí bắn: <b style="color:#c08cff">độc</b>, <b style="color:#f0d9a0">gai quạt</b>, <b style="color:#a8f03a">bom axit</b>, <b style="color:#fff15a">sét</b>, <b style="color:#e8e8ff">tơ dính</b>, <b style="color:#ff6a9a">nọc đuổi</b>, <b style="color:#ff6a2a">phun lửa</b>. Khiên: <b style="color:#8fb4ff">khiên</b> bất tử, <b style="color:#ff8a3a">khiên gai</b> phản đòn, <b style="color:#5fe0c0">khiên xoay</b> chặn đạn. Thêm <b style="color:#5fdcff">cánh</b>, <b style="color:#ffae55">hàm thép</b>, <b>mật hoa</b>.</li>
-      <li>Bóng chim sà xuống: chui dưới lá to để trốn.</li>
-      <li><b>Làm tổ</b>: mỗi loài một kiểu tổ (bọ cánh cứng ụ đất, bọ ngựa ổ trứng bọt, bọ cạp hang đá). Nhặt vật liệu mang về tổ để nâng cấp: thêm máu, tổ nở <b>con thợ</b> tự đi kiếm mồi và vật liệu mang về. Đứng ở tổ để hồi máu. Quái sẽ kéo tới <b>phá tổ</b>, khi đó tổ nhấp nháy đỏ trên bản đồ. Mỗi lần nhặt vật phẩm được <b>chạy nhanh hơn</b> một chút.</li>
-      <li>Không giới hạn cấp: mỗi 10 cấp nhân vật <b>to thêm</b> và giáp <b>lấp lánh</b> hơn. Từ cấp 20 có <b>đàn con</b> chạy theo đánh giúp, <b>pháo trên đầu</b> tự bắn xa, và nút <b>HỘ VỆ</b> cho đàn con vây quanh bảo vệ.</li>
-      <li><b>Quái mạnh dần</b> theo thời gian, cứ khoảng 50 giây có <b>đợt săn</b> bao vây, dẹp hết đợt để nhận thưởng. Từ cấp 20 mở <b>tự đánh</b> và tự dùng kỹ năng, còn di chuyển vẫn tự điều khiển. Cấp 4, 7, 10 gặp <b>Boss</b>: Nhện Chúa, Rết Chúa, Rắn Hổ Chúa. Sau cấp 10 tiếp tục lên <b>sao</b>.</li>
+      <li>Kéo để bò. Nút đỏ đánh, nút xanh kỹ năng, <b>LƯỚT</b> để né.</li>
+      <li>Ăn mồi, hạ quái để tiến hoá, nhặt vũ khí và khiên. Trốn chim dưới lá to.</li>
+      <li>Nhặt vật liệu xây <b>tổ</b>, giữ tổ khi quái kéo tới phá.</li>
+      <li>Đợt săn và <b>Boss</b> mạnh dần. Từ cấp 20 có đàn con và tự đánh.</li>
     </ul>
     <div class="seg" id="spc"><button data-s="beetle">Bọ cánh cứng</button><button data-s="mantis">Bọ ngựa</button><button data-s="scorp">Bọ cạp</button></div>
     <label class="nick">Tên trên bảng chiến tích <input id="nick" maxlength="16" autocomplete="off" placeholder="Nhập tên"></label>
@@ -151,12 +147,15 @@ button:focus-visible{outline:3px solid #ffe9a8;outline-offset:3px}
     <p class="small" id="dnote"></p>
     <button class="big" id="go">Bắt đầu</button>
     <button class="tg" id="msetb">⚙ Cài đặt âm thanh</button>
+    <button class="tg" id="langb">🌐 English</button>
     <p class="small" id="best"></p>
     <div class="lb"><h2 id="lbt">Bảng chiến tích</h2><ol id="lb"></ol><p class="small" id="lbn"></p></div>
   </div>
 </div>
 <div class="ov" id="set" hidden><div class="card sett"><h2>Cài đặt</h2><button class="tg" id="tmus"></button><button class="tg" id="tsfx"></button><button class="big" id="setx">Xong</button></div></div>
 <div id="rot" hidden></div>
+<script src="js/i18n.js"></script>
+<script src="js/ads.js"></script>
 <script src="js/data.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/auto.js"></script>
